@@ -1,0 +1,49 @@
+<------------RFI & LFI---------->
+* Server.Execute(path) //executes an ASP file from inside another ASP file </br>
+
+<----------OS Command Injection--->
+* string cmd= @"/C ping" + Request.QueryString["hostname"];   /* @ means do not interpret control character inside string */
+ProcessStartInfo info = new ProcessStartInfo("cmd.exe", cmd); </br>
+Process.Start(info); </br>
+
+<-------------SQL Injection------->
+* var query = "SELECT * FROM User WHERE Username = '" + username "'"; </br>
+SqlCommand command = new SqlCommand(query , connection); </br>
+SqlDataReader reader = command.ExecuteReader(); </br>
+
+<-------------XSS----------------->
+* Response.Write() </br>
+* <%= searchTermFromUser %> </br>
+
+<-------------XXE----------------->
+Vulnerable Parser
+* XmlDocument < v4.5.2+	
+* XPathNavigator < v4.5.2+
+* XPathNavigator < v4.5.2+
+
+<------------Serialization-------->
+* Deserialize Binary to Object
+BinaryFormatter bf = new BinaryFormatter();
+FileStream fsin = new FileStream("xyz.binary", FileMode.Open, FileAccess.Read);
+obj = (class) bf.Deserialize(fsin); 
+
+* Deserialize XML to Object
+XmlSerializer xs = new XmlSerializer(typeof(class));
+FileStream fsin = new FileStream("xyz.xml", FileMode.Open, FileAccess.Read);  
+obj=(class)xs.Deserialize(fsin);
+ 
+* Deserialize Json to Object
+// Deserializing json data to object using JavaScriptJsonSerializer
+string jsonData =@'{"Name":"C-sharpcorner","Description":"Share Knowledge"}';
+JavaScriptSerializer js = new JavaScriptSerializer();  
+class object = js.Deserialize<class>(jsonData); 
+
+// Deserializing json data to object using Json.NET
+string json =@'{"Name":"C-sharpcorner","Description":"Share Knowledge"}';
+class Obj = JsonConvert.DeserializeObject<class>(json);
+
+// Deserializing json data to object using DataContractJsonSerializer
+string json = "{\"Username\":\"raj\",\"Password\":\"insecure\"}";
+var ms = new MemoryStream(Encoding.Unicode.GetBytes(json))
+DataContractJsonSerializer deserializer = new DataContractJsonSerializer(typeof(class));  
+class Obj = (class)deserializer.ReadObject(ms); 
