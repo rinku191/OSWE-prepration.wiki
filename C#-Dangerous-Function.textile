@@ -27,7 +27,7 @@ string query = "select username, password from user where username='" + username
 OdbcCommand command = new OdbcCommand(query, connection);
 comand.ExecuteNonQuery();
 
-Ex 2: 
+Ex 2:
 var query = "SELECT * FROM User WHERE Username = '" + username "'";
 SqlCommand command = new SqlCommand(query , connection);
 SqlDataReader reader = command.ExecuteReader();
