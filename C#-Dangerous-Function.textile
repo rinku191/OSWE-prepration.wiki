@@ -28,9 +28,9 @@ OdbcCommand command = new OdbcCommand(query, connection);
 comand.ExecuteNonQuery();
 
 Ex 2: 
-var query = "SELECT * FROM User WHERE Username = '" + username "'"; </br>
-SqlCommand command = new SqlCommand(query , connection); </br>
-SqlDataReader reader = command.ExecuteReader(); </br>
+var query = "SELECT * FROM User WHERE Username = '" + username "'";
+SqlCommand command = new SqlCommand(query , connection);
+SqlDataReader reader = command.ExecuteReader();
 
 <-------------XSS----------------->
 * Response.Write() </br>
