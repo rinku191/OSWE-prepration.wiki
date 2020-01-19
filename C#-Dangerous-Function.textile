@@ -22,12 +22,13 @@ Process.Start(info); </br>
 3. System.Data.Oledb.OleDbCommand
 4. System.Data.Odbc.OdbcCommand
 5. System.Data.SqlServerCe.SqlCeCommand
-Ex:
+Ex 1:
 string query = "select username, password from user where username='" + username + "' & password='" + password + ""';
 OdbcCommand command = new OdbcCommand(query, connection);
 comand.ExecuteNonQuery();
 
-Ex: var query = "SELECT * FROM User WHERE Username = '" + username "'"; </br>
+Ex 2: 
+var query = "SELECT * FROM User WHERE Username = '" + username "'"; </br>
 SqlCommand command = new SqlCommand(query , connection); </br>
 SqlDataReader reader = command.ExecuteReader(); </br>
 
