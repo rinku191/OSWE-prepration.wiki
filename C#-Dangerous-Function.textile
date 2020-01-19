@@ -1,6 +1,15 @@
 <------------RFI & LFI---------->
 * Server.Execute(path) //executes an ASP file from inside another ASP file </br>
 
+<--------Directory Traversal------>
+* Open a file 
+FileStream fs = File.Open(“C:\\temp\\” + userinput,FileMode.OpenOrCreate);
+* Some constructor method is used to read a file.
+# System.IO.FileStream
+# System.IO.StreamReader
+# System.IO.StreamWriter
+FileStream fs = new FileStream(“F:\\tmp\\” + userinput,FileMode.OpenOrCreate);
+
 <----------OS Command Injection--->
 * string cmd= @"/C ping" + Request.QueryString["hostname"];   /* @ means do not interpret control character inside string */
 ProcessStartInfo info = new ProcessStartInfo("cmd.exe", cmd); </br>
