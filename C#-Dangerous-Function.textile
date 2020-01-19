@@ -5,10 +5,10 @@
 * Open a file 
 FileStream fs = File.Open(“C:\\temp\\” + userinput,FileMode.OpenOrCreate);
 * Some constructor method is used to read a file.
-# System.IO.FileStream
-# System.IO.StreamReader
-# System.IO.StreamWriter
-FileStream fs = new FileStream(“F:\\tmp\\” + userinput,FileMode.OpenOrCreate);
+1. System.IO.FileStream
+2. System.IO.StreamReader
+3. System.IO.StreamWriter
+Ex: FileStream fs = new FileStream(“F:\\tmp\\” + userinput,FileMode.OpenOrCreate);
 
 <----------OS Command Injection--->
 * string cmd= @"/C ping" + Request.QueryString["hostname"];   /* @ means do not interpret control character inside string */
