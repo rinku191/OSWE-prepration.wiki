@@ -1,3 +1,18 @@
+<--------------Acquire User-Supplied Data---------> 
+QueryString
+Params
+Item
+Form
+ServerVariables //
+Headers      //
+Files       // Returns a collection of fi les uploaded by the user.
+Cookies     //
+HttpMethod  // Returns the method used in the HTTP request.
+InputStream //
+BinaryRead  //
+
+Ex: string lastname = Request.QueryString["lastname"];
+
 <------------RFI & LFI---------->
 * Server.Execute(path) //executes an ASP file from inside another ASP file </br>
 
