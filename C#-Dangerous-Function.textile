@@ -16,7 +16,18 @@ ProcessStartInfo info = new ProcessStartInfo("cmd.exe", cmd); </br>
 Process.Start(info); </br>
 
 <-------------SQL Injection------->
-* var query = "SELECT * FROM User WHERE Username = '" + username "'"; </br>
+* Following classes that can be used to create and execute a SQL statement. If these are not used with parameterized value and user input is not properly sanitize/filter SQL injection might be possible. 
+1. System.Data.SqlClient.SqlCommand
+2. System.Data.SqlClient.SqlDataAdapter
+3. System.Data.Oledb.OleDbCommand
+4. System.Data.Odbc.OdbcCommand
+5. System.Data.SqlServerCe.SqlCeCommand
+Ex:
+string query = "select username, password from user where username='" + username + "' & password='" + password + ""';
+OdbcCommand command = new OdbcCommand(query, connection);
+comand.ExecuteNonQuery();
+
+Ex: var query = "SELECT * FROM User WHERE Username = '" + username "'"; </br>
 SqlCommand command = new SqlCommand(query , connection); </br>
 SqlDataReader reader = command.ExecuteReader(); </br>
 
