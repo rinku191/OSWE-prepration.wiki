@@ -24,6 +24,8 @@
 * assert()  - identical to eval()
 * preg_replace('/.*/e',...) - /e does an eval() on the match
 * create_function()
+* call_user_func()
+* call_user_func_array()
 
 <-----------Directory Traversal &  SSRF----->
 * fopen() //Opens file or URL
@@ -60,10 +62,14 @@ $sql="SELECT * FROM users WHERE username = '$username' AND password = '$password
 $result = mysql_query($sql, $link);  
 
 <-----------LFI & RFI---------------------->
-* include()
+* include() //include remote/local PHP file into PHP file.
 * include_once()
-* require()
+* require()  //same as include but stop execution in case of error
 * require_once()
+EX: 
+$user_prof = $_GET['user_profile']; 
+$path = "./user/" + $user_prof;  
+$file = require($path);
 
 <------------Serialize & Deserialize-------->
 * serialize()
