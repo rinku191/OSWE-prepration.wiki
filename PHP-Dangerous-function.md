@@ -29,8 +29,8 @@
 EX: eval("echo " . $_REQUEST["user_name"] . ";");
 
 <-----------XSS------------->
-echo "Welcome " . $_GET['user_input']; 
-<?= $_GET['user_input'] ?>
+* echo "Welcome " . $_GET['user_input']; 
+* <?= $_GET['user_input'] ?>
 
 
 <-----------Directory Traversal &  SSRF----->
