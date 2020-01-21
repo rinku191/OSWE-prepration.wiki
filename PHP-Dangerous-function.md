@@ -54,11 +54,11 @@ Following function used to query database
 * pg_query  //use in Postgress
 
 Ex:  
-$username = $_POST["username"];
-$password = $_POST["password"];
-$sql="SELECT * FROM users WHERE username = '$username';
+$username = $_POST["username"];  
+$password = $_POST["password"];  
+$sql="SELECT * FROM users WHERE username = '$username';  
 AND password = '$password'";
-$result = mysql_query($sql, $link);
+$result = mysql_query($sql, $link);  
 
 <-----------LFI & RFI---------------------->
 * include()
@@ -70,8 +70,8 @@ $result = mysql_query($sql, $link);
 * serialize()
 * unserialize()
 Ex:
-$input = $_POST['data']; //a:3:{i:0;s:4:"Math";i:1;s:8:"Language";i:2;s:7:"Science";}
-objec c = unserialize($input);
+$input = $_POST['data']; //a:3:{i:0;s:4:"Math";i:1;s:8:"Language";i:2;s:7:"Science";}  
+objec c = unserialize($input); 
 
 <---------- Info functio------------------->
 * phpinfo()
