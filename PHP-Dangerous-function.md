@@ -24,17 +24,17 @@ shell_exec     - Returns commands output
 * create_function()
 
 <-----------Directory Traversal &  SSRF----->
-fopen() //Opens file or URL
-readfile() //Read a file
-file()  // Reads entire file into an array
-fgets() //Read first line
-fpassthru() //Read from the current position in file - until EOF, and then write the result to the output buffer
-gzopen() //
-unlink() //delete a file
-file_get_contents() //Reads entire file into a string
-parse_ini_file()
-fwrite() //Write a open file
-fread()  // Read a open file
+* fopen() //Opens file or URL
+* readfile() //Read a file
+* file()  // Reads entire file into an array
+* fgets() //Read first line
+* fpassthru() //Read from the current position in file - until EOF, and then write the result to the output buffer
+* gzopen() //
+* unlink() //delete a file
+* file_get_contents() //Reads entire file into a string
+* parse_ini_file()
+* fwrite() //Write a open file
+* fread()  // Read a open file
 
 Ex 1: 
 $path = $_GET["file"]
@@ -42,13 +42,13 @@ $file = fopen($path, "r")
 $line = fgets($file);
 
 <-------------File Upload------------->
-move_uploaded_file()
+* move_uploaded_file()
 
 <-------------SQL Injection------------>
 Following function used to query database
-mysql_query  //use in MySQL
-mssql_query   //use in MsSQL
-pg_query  //use in Postgress
+* mysql_query  //use in MySQL
+* mssql_query   //use in MsSQL
+* pg_query  //use in Postgress
 
 Ex:  
 $username = $_POST["username"]
