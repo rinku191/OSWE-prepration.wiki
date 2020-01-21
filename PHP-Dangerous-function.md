@@ -13,7 +13,7 @@
 * exec           - Returns last line of commands output
 * passthru       - Passes commands output directly to the browser
 * system         - Passes commands output directly to the browser and returns last line
-shell_exec     - Returns commands output
+* shell_exec     - Returns commands output
 * `` (backticks) - Same as shell_exec() but work in linux
 * popen          - Opens read or write pipe to process of a command
 * proc_open      - Similar to popen() but greater degree of control
@@ -39,9 +39,10 @@ shell_exec     - Returns commands output
 * fread()  // Read a open file
 
 Ex 1: 
-$path = $_GET["file"];
-$file = fopen($path, "r");
+$path = $_GET["file"];  
+$file = fopen($path, "r");  
 $line = fgets($file);
+
 
 <-------------File Upload------------->
 * move_uploaded_file()
