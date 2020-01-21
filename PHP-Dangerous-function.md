@@ -67,8 +67,8 @@ $result = mysql_query($sql, $link);
 * require()  //same as include but stop execution in case of error
 * require_once()  
 EX: 
-$user_prof = $_GET['user_profile']; 
-$path = "./user/" + $user_prof;  
+$user_prof = $_GET['user_profile'];   
+$path = "./user/" + $user_prof;    
 $file = require($path);
 
 <------------Serialize & Deserialize-------->
