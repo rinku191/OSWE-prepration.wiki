@@ -65,7 +65,7 @@ $result = mysql_query($sql, $link);
 * include() //include remote/local PHP file into PHP file.
 * include_once()
 * require()  //same as include but stop execution in case of error
-* require_once()
+* require_once()  
 EX: 
 $user_prof = $_GET['user_profile']; 
 $path = "./user/" + $user_prof;  
