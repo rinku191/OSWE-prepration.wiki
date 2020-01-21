@@ -69,7 +69,7 @@ $result = mysql_query($sql, $link);
 * require_once()  
 EX: 
 $user_prof = $_GET['user_profile'];   
-$path = "./user/" + $user_prof;    
+$path = "./user/" . $user_prof;    
 $file = require($path);
 
 <------------Serialize & Deserialize-------->
