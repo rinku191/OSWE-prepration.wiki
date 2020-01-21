@@ -1,4 +1,6 @@
-<--------Acquire User supplied data------>
+## # Listed below functions and Variables are dangerous if developer don't implement securely.
+
+<--------Acquire User supplied input------>
 * $_GET and $HTTP_GET_VARS //parameter submitted in query string Ex: $_GET['username']
 * $_POST and $HTTP_POST_VARS //parameter submitted in request body string Ex: $_POST['username']
 * $_COOKIE and $HTTP_COOKIE_VARS //cookies submitted in the request Ex: $_COOKIE['name']
@@ -18,7 +20,7 @@ shell_exec     - Returns commands output
 * pcntl_exec     - Executes a program
 
 <----------Code Execution------------------>
-* eval()
+* eval('user_input')
 * assert()  - identical to eval()
 * preg_replace('/.*/e',...) - /e does an eval() on the match
 * create_function()
