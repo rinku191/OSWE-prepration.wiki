@@ -28,6 +28,11 @@
 * call_user_func_array()  
 EX: eval("echo " . $_REQUEST["user_name"] . ";");
 
+<-----------XSS------------->
+echo "Welcome " . $_GET['user_input']; 
+<?= $_GET['user_input'] ?>
+
+
 <-----------Directory Traversal &  SSRF----->
 * fopen() //Opens file or URL
 * readfile() //Read a file
