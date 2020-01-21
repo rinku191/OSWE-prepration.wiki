@@ -20,12 +20,13 @@
 * pcntl_exec     - Executes a program
 
 <----------Code Execution------------------>
-* eval('user_input')
+* eval()
 * assert()  - identical to eval()
 * preg_replace('/.*/e',...) - /e does an eval() on the match
 * create_function()
 * call_user_func()
 * call_user_func_array()
+EX: eval("echo " . $_REQUEST["user_name"] . ";");
 
 <-----------Directory Traversal &  SSRF----->
 * fopen() //Opens file or URL
