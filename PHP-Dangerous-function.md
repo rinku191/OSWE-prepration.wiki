@@ -68,6 +68,9 @@ $result = mysql_query($sql, $link);
 <------------Serialize & Deserialize-------->
 * serialize()
 * unserialize()
+Ex:
+$input = $_POST['data']; //a:3:{i:0;s:4:"Math";i:1;s:8:"Language";i:2;s:7:"Science";}
+objec c = unserialize($input);
 
 <---------- Info functio------------------->
 * phpinfo()
