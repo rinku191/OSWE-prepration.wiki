@@ -1,4 +1,4 @@
-Listed functions and variables lead to high severity vulnerability if properly not implemented.
+# Listed functions and variables lead to high severity vulnerability if properly not implemented.
 
 <--------Acquire User supplied input------>
 * $_GET and $HTTP_GET_VARS //parameter submitted in query string Ex: $_GET['username']
