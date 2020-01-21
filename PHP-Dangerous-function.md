@@ -1,4 +1,4 @@
-## # Listed below functions and Variables are dangerous if developer don't implement securely.
+Listed functions and variables lead to high severity vulnerability if properly not implemented.
 
 <--------Acquire User supplied input------>
 * $_GET and $HTTP_GET_VARS //parameter submitted in query string Ex: $_GET['username']
@@ -39,8 +39,8 @@ shell_exec     - Returns commands output
 * fread()  // Read a open file
 
 Ex 1: 
-$path = $_GET["file"]
-$file = fopen($path, "r")
+$path = $_GET["file"];
+$file = fopen($path, "r");
 $line = fgets($file);
 
 <-------------File Upload------------->
@@ -53,12 +53,11 @@ Following function used to query database
 * pg_query  //use in Postgress
 
 Ex:  
-$username = $_POST["username"]
-$password = $_POST["password"]
-$sql="SELECT * FROM users WHERE username = '$username'
+$username = $_POST["username"];
+$password = $_POST["password"];
+$sql="SELECT * FROM users WHERE username = '$username';
 AND password = '$password'";
-$result = mysql_query($sql, $link)
-
+$result = mysql_query($sql, $link);
 
 <-----------LFI & RFI---------------------->
 * include()
