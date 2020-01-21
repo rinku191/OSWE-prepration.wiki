@@ -56,8 +56,7 @@ Following function used to query database
 Ex:  
 $username = $_POST["username"];  
 $password = $_POST["password"];  
-$sql="SELECT * FROM users WHERE username = '$username';  
-AND password = '$password'";  
+$sql="SELECT * FROM users WHERE username = '$username' AND password = '$password'";  
 $result = mysql_query($sql, $link);  
 
 <-----------LFI & RFI---------------------->
