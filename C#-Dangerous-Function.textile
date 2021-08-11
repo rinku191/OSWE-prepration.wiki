@@ -58,28 +58,35 @@ Vulnerable Parser
 * XPathNavigator < v4.5.2+
 
 <------------Serialization-------->
-* Deserialize Binary to Object
-BinaryFormatter bf = new BinaryFormatter();
-FileStream fsin = new FileStream("xyz.binary", FileMode.Open, FileAccess.Read);
-obj = (class) bf.Deserialize(fsin); 
-
-* Deserialize XML to Object
-XmlSerializer xs = new XmlSerializer(typeof(class));
-FileStream fsin = new FileStream("xyz.xml", FileMode.Open, FileAccess.Read);  
-obj=(class)xs.Deserialize(fsin);
+* Deserialize Binary to Object<br>
+BinaryFormatter bf = new BinaryFormatter();<br>
+FileStream fsin = new FileStream("xyz.binary", FileMode.Open, FileAccess.Read);<br>
+obj = (class) bf.Deserialize(fsin); <br>
+<br>
+* Deserialize XML to Object<br>
+XmlSerializer xs = new XmlSerializer(typeof(class));<br>
+FileStream fsin = new FileStream("xyz.xml", FileMode.Open, FileAccess.Read);  <br>
+obj=(class)xs.Deserialize(fsin);<br>
  
-* Deserialize Json to Object
-// Deserializing json data to object using JavaScriptJsonSerializer
-string jsonData =@'{"Name":"C-sharpcorner","Description":"Share Knowledge"}';
-JavaScriptSerializer js = new JavaScriptSerializer();  
-class object = js.Deserialize<class>(jsonData); 
+* Deserialize Json to Object<br>
+// Deserializing json data to object using JavaScriptJsonSerializer<br>
+string jsonData =@'{"Name":"C-sharpcorner","Description":"Share Knowledge"}';<br>
+JavaScriptSerializer js = new JavaScriptSerializer();  <br>
+class object = js.Deserialize<class>(jsonData); <br>
 
-// Deserializing json data to object using Json.NET
-string json =@'{"Name":"C-sharpcorner","Description":"Share Knowledge"}';
-class Obj = JsonConvert.DeserializeObject<class>(json);
+ // Deserializing json data to object using Json.NET <br>
+string json =@'{"Name":"C-sharpcorner","Description":"Share Knowledge"}';<br>
+class Obj = JsonConvert.DeserializeObject<class>(json);<br>
 
-// Deserializing json data to object using DataContractJsonSerializer
-string json = "{\"Username\":\"raj\",\"Password\":\"insecure\"}";
-var ms = new MemoryStream(Encoding.Unicode.GetBytes(json))
-DataContractJsonSerializer deserializer = new DataContractJsonSerializer(typeof(class));  
-class Obj = (class)deserializer.ReadObject(ms); 
+ // Deserializing json data to object using DataContractJsonSerializer <br>
+string json = "{\"Username\":\"raj\",\"Password\":\"insecure\"}"; <br>
+var ms = new MemoryStream(Encoding.Unicode.GetBytes(json)) <br>
+DataContractJsonSerializer deserializer = new DataContractJsonSerializer(typeof(class));  <br>
+class Obj = (class)deserializer.ReadObject(ms);  <br>
+
+<------------SSRF--------><br>
+var uri = Request.QueryString["url"]; <br>
+var psi = new System.Diagnostics.ProcessStartInfo();<br>
+psi.UseShellExecute = true;<br>
+psi.FileName = uri;<br>
+System.Diagnostics.Process.Start(psi);<br>
