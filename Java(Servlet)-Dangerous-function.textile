@@ -9,3 +9,8 @@ java.io.FileReader
 java.io.FileWriter
 
 Ex: FileInputStream fis = new FileInputStream("filePath" + userinput);
+
+<-----------SSRF--------->
+* Open a URL
+InputStream in = new URL(url).openStream()
+where url = User supplied Input
