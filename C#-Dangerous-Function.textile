@@ -90,3 +90,6 @@ var psi = new System.Diagnostics.ProcessStartInfo();<br>
 psi.UseShellExecute = true;<br>
 psi.FileName = uri;<br>
 System.Diagnostics.Process.Start(psi);<br>
+
+<------------Unvalidated-Redirects and Forwards-------><br>
+Response.Redirect(Request.QueryString["Url"]);
