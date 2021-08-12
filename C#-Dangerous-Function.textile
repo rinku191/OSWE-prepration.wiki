@@ -85,11 +85,16 @@ DataContractJsonSerializer deserializer = new DataContractJsonSerializer(typeof(
 class Obj = (class)deserializer.ReadObject(ms);  <br>
 
 <------------SSRF--------><br>
+* Code Snippet 1 <br>
 var uri = Request.QueryString["url"]; <br>
 var psi = new System.Diagnostics.ProcessStartInfo();<br>
 psi.UseShellExecute = true;<br>
 psi.FileName = uri;<br>
 System.Diagnostics.Process.Start(psi);<br>
+
+* Code Snippet 2 <br>
+HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 
 <------------Unvalidated-Redirects and Forwards-------><br>
 Response.Redirect(Request.QueryString["Url"]);
