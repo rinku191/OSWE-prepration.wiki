@@ -93,6 +93,7 @@ psi.FileName = uri;<br>
 System.Diagnostics.Process.Start(psi);<br>
 
 * Code Snippet 2 <br>
+var url = Request.QueryString["url"]; <br>
 HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
 HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 
