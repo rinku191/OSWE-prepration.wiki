@@ -53,10 +53,10 @@ SqlDataReader reader = command.ExecuteReader();
 * <%= searchTermFromUser %> </br>
 
 <-------------XXE----------------->
-Vulnerable Parser
+Default Vulnerable Parser
 * XmlDocument < v4.5.2+	
 * XPathNavigator < v4.5.2+
-* XPathNavigator < v4.5.2+
+* XmlTextReader < v4.5.2+
 
 <------------Serialization-------->
 * Deserialize Binary to Object<br>
