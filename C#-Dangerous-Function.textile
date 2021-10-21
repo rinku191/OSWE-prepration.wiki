@@ -117,6 +117,5 @@ writer.WriteEndDocument();<br>
 <------------XPath Injection-------><br>
 string userName = HttpContext.Current.Request.QueryString["userName"];<br>
 string password = HttpContext.Current.Request.QueryString["password"];<br>
-var xquery = "//users/user[login/text()='" + userName + "' and password/text() = '" + password + "']/home_dir/text()";   //User input used directly in an XPath expression <br>
+var xquery = "//users/user[login/text()='" + userName + "' and password/text() = '" + password + "']/home_dir/text()"; <br>
 XPathExpression.Compile(xquery); <br>
-        
