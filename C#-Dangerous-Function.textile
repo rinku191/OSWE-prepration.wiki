@@ -1,5 +1,6 @@
 <--------------Acquire User-Supplied Data---------> 
 QueryString
+Ex: string studentName = HttpContext.Current.Request.QueryString[“studentName”];
 Params
 Item
 Form
@@ -104,3 +105,12 @@ HttpResponseMessage response = await client.GetAsync(url);<br>
 
 <------------Unvalidated-Redirects and Forwards-------><br>
 Response.Redirect(Request.QueryString["Url"]);
+
+<------------XML Injection-------><br>
+string studentName = HttpContext.Current.Request.QueryString["studentName"];<br>
+XmlWriter writer = XmlWriter.Create("student.xml");<br>
+writer.WriteStartDocument();<br>
+writer.WriteRaw("<student><name>" + studentName + "</name></student>"); // Insert user input directly into XML<br>
+writer.WriteEndElement();<br>
+writer.WriteEndDocument();<br>
+        
