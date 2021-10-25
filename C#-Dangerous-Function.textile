@@ -106,6 +106,10 @@ HttpResponseMessage response = await client.GetAsync(url);<br>
 <------------Unvalidated-Redirects and Forwards-------><br>
 * HttpResponse.Redirect(Request.QueryString["Url"]);<br>
 * Controller.Redirect%(Request.QueryString["Url"]); //MVC <br> 
+* HttpResponse.AddHeader("Location",Request.QueryString["Url"]) <br> 
+* HttpResponse.AppendHeader("Location",Request.QueryString["Url"]) <br> 
+* HttpServerUtility.Transfer(Request.QueryString["path"]); <br>
+
 
 <------------XML Injection-------><br>
 string studentName = HttpContext.Current.Request.QueryString["studentName"];<br>
